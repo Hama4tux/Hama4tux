@@ -3,7 +3,7 @@
 # Hi, I'm Martin 👋
 
 <a href="https://hama4tux.github.io/Aboutme/">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=2800&pause=900&color=9FE870&center=true&vCenter=true&width=560&lines=IT+Infrastructure+Specialist;Networks+%C2%B7+Servers+%C2%B7+Security;Home+lab+tinkerer+%F0%9F%8F%A0%E2%9A%A1" alt="IT Infrastructure Specialist · Networks · Servers · Security" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=2800&pause=900&color=9FE870&center=true&vCenter=true&width=560&lines=IT+Infrastructure+Specialist;Networks+%C2%B7+Servers+%C2%B7+Security;Builder+of+side+projects+%F0%9F%9B%A0%EF%B8%8F" alt="IT Infrastructure Specialist · Networks · Servers · Security" />
 </a>
 
 **Brno, Czech Republic** · keeping infrastructure running across 🇨🇿 🇸🇰 🇭🇺 🇩🇪
@@ -23,7 +23,7 @@ regions:   [CZ, SK, HU, DE]
 teams:     [UK, DE, EG, FR, ES]
 focus:     [networking, virtualization, systems, infrastructure security]
 languages: [Czech, English]
-homelab:   active (running)
+side_projects: [afterfall, homesecurity, investice, it-admin-toolkit, nas-revival]
 ```
 
 ### 🛠️ What I do
@@ -39,8 +39,6 @@ homelab:   active (running)
 <br/>
 ![Fortinet](https://img.shields.io/badge/Fortinet-EE3124?style=flat-square&logo=fortinet&logoColor=white)
 ![Ubiquiti](https://img.shields.io/badge/Ubiquiti-0559C9?style=flat-square&logo=ubiquiti&logoColor=white)
-![VyOS](https://img.shields.io/badge/VyOS-333333?style=flat-square&logo=vyos&logoColor=white)
-![Sophos](https://img.shields.io/badge/Sophos-005BC8?style=flat-square&logo=sophos&logoColor=white)
 
 **Cloud, virtualization & systems**
 <br/>
@@ -60,10 +58,6 @@ homelab:   active (running)
 ![MSSQL](https://img.shields.io/badge/MSSQL-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
 
 
-
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-18BCF2?style=flat-square&logo=homeassistant&logoColor=white)
-![Zigbee](https://img.shields.io/badge/Zigbee-EB0443?style=flat-square&logo=zigbee&logoColor=white)
-
 ### 📈 Career
 
 | When | Role | Where |
@@ -79,5 +73,5 @@ homelab:   active (running)
 Family · cycling · cars and anything with an engine and a diagnostic port.
 
 <div align="center">
-<sub>Feel free to reach out on <a href="https://www.linkedin.com/in/martin-haas-489582131/">LinkedIn</a>, whether it's about infrastructure or a home lab chat.</sub>
+<sub>Feel free to reach out on <a href="https://www.linkedin.com/in/martin-haas-489582131/">LinkedIn</a>, whether it's about infrastructure or side projects.</sub>
 </div>
