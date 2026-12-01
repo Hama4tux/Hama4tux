@@ -6,7 +6,6 @@
 
 ## Čeká na rozhodnutí
 - [ ] Odložené staré úpravy `index.html` v `git stash` (stash@{0}) – zahodit (`git stash drop`), nebo z nich něco převzít? (2026-12-01)
-
 - [ ] Doména novodvorska.cz ukazuje parkovací stránku Web4U místo webu SV – ověřit DNS u registrátora (2026-12-01)
 
 ## Nedodělané
