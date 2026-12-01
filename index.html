@@ -262,6 +262,29 @@
       border: 1px solid var(--border); color: var(--text); background: var(--surface-2);
     }
 
+    /* ─── PROJECTS ─── */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; }
+    .shot { margin: 0; }
+    .shot.feat { grid-column: 1 / -1; }
+    .frame {
+      display: block; border-radius: 12px; overflow: hidden; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+      transition: transform .3s, border-color .3s;
+    }
+    a.frame:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .frame-bar {
+      display: flex; align-items: center; gap: .35rem; padding: .55rem .8rem;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+    .frame-bar span { margin-left: auto; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+    .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+    .shot figcaption { padding: 1.1rem .2rem 0; }
+    .shot h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .35rem; }
+    .shot p { color: var(--muted); font-size: .93rem; max-width: 40rem; margin-bottom: .5rem; }
+    .shot-stack { font-family: var(--mono); font-size: .7rem; color: var(--accent); }
+    .more { margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; color: var(--muted); font-size: .93rem; }
+
     /* ─── TIMELINE ─── */
     .career { background: var(--bg-2); border-block: 1px solid var(--border); }
     .timeline { list-style: none; position: relative; margin-top: 1rem; }
@@ -282,34 +305,6 @@
     .tl-org { font-family: var(--mono); font-size: .78rem; color: var(--accent); margin: .2rem 0 .7rem; }
     .tl-body p { color: var(--muted); max-width: 44rem; font-size: .95rem; }
     .tl-flags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
-
-    /* ─── HOMELAB ─── */
-    .lab-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-    .lab-text p { color: var(--muted); margin-bottom: 1rem; }
-    .lab-text p:last-child { margin-bottom: 0; }
-
-    .stack-diagram { display: grid; gap: .5rem; }
-    .layer {
-      display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 1rem;
-      padding: .9rem 1.1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
-      position: relative;
-    }
-    .layer + .layer::before {
-      content: ''; position: absolute; left: 50%; top: -.55rem; width: 1px; height: .55rem; background: var(--border);
-    }
-    .layer-name { font-family: var(--mono); font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-    .layer-nodes { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .node {
-      font-family: var(--mono); font-size: .76rem; padding: .35rem .7rem; border-radius: 7px;
-      border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 40%, transparent);
-      color: var(--c, var(--accent));
-      background: color-mix(in srgb, var(--c, var(--accent)) 9%, transparent);
-    }
-    .layer.wan  .node { --c: var(--muted); }
-    .layer.edge .node { --c: var(--warm); }
-    .layer.comp .node { --c: var(--accent); }
-    .layer.auto .node { --c: var(--cool); }
-    .layer.wan { border-style: dashed; background: transparent; }
 
     /* ─── STACK ─── */
     .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -356,7 +351,7 @@
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 960px) {
-      .hero-grid, .lab-grid, .contact-card { grid-template-columns: 1fr; }
+      .hero-grid, .contact-card { grid-template-columns: 1fr; }
       .contact-card .cta { justify-content: flex-start; }
       .stack-grid, .beyond { grid-template-columns: 1fr 1fr; }
       .stats { grid-template-columns: 1fr 1fr; }
@@ -373,12 +368,11 @@
       }
       .nav.open .nav-links { display: flex; }
       .nav-links a { display: block; padding: .8rem 0; font-size: .9rem; border-bottom: 1px solid var(--border); }
-      .cards, .stack-grid, .beyond { grid-template-columns: 1fr; }
+      .cards, .stack-grid, .beyond, .gallery { grid-template-columns: 1fr; }
       .timeline::before { left: 5px; }
       .tl-item { grid-template-columns: 1fr; }
       .tl-date { text-align: left; padding: 0 0 .3rem 2rem; }
       .tl-body::before { left: 0; top: -1.45rem; }
-      .layer { grid-template-columns: 1fr; gap: .55rem; }
       .hero { padding-top: 5.5rem; }
       .term-body { min-height: 0; font-size: .76rem; }
     }
@@ -393,7 +387,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#focus" data-i18n="nav_focus">zaměření</a></li>
         <li><a href="#career" data-i18n="nav_career">kariéra</a></li>
-        <li><a href="#homelab" data-i18n="nav_lab">home lab</a></li>
+        <li><a href="#projects" data-i18n="nav_proj">projekty</a></li>
         <li><a href="#stack" data-i18n="nav_stack">stack</a></li>
         <li><a href="#contact" data-i18n="nav_contact">kontakt</a></li>
       </ul>
@@ -440,7 +434,7 @@
           </div>
 
           <div class="terminal" aria-label="Terminál s krátkým shrnutím">
-            <div class="term-bar"><i></i><i></i><i></i><span>martin@homelab: ~</span></div>
+            <div class="term-bar"><i></i><i></i><i></i><span>martin@haas: ~</span></div>
             <div class="term-body" id="term">
               <div class="term-line"><span class="p">$ </span><span class="c">whoami</span></div>
               <div class="term-line out" data-i18n="t_whoami">IT Infrastructure Specialist · sítě, servery, bezpečnost</div>
@@ -451,9 +445,8 @@
               <div class="term-line"><span class="p">$ </span><span class="c">cat /etc/regions</span></div>
               <div class="term-line out"><span class="flag">CZ</span><span class="flag">SK</span><span class="flag">HU</span><span class="flag">DE</span></div>
               <div class="term-gap"></div>
-              <div class="term-line"><span class="p">$ </span><span class="c">systemctl status homelab</span></div>
-              <div class="term-line out"><span class="ok">●</span> homelab.service — <span class="ok">active (running)</span></div>
-              <div class="term-line out">  proxmox · vyos · sophos · home-assistant</div>
+              <div class="term-line"><span class="p">$ </span><span class="c">ls ~/projects</span></div>
+              <div class="term-line out">afterfall · hr-system · nas-revival · mojeauto · <a class="hl" href="#projects">…</a></div>
               <div class="term-gap"></div>
               <div class="term-line"><span class="p">$ </span><span class="caret"></span></div>
             </div>
@@ -567,23 +560,112 @@
       </div>
     </section>
 
-    <!-- HOMELAB -->
-    <section id="homelab">
-      <div class="wrap lab-grid">
-        <div class="lab-text">
-          <p class="eyebrow reveal" data-i18n="lab_eyebrow">po pracovní době</p>
-          <h2 class="reveal" data-i18n="lab_title">Home lab: kde zvědavost nemá change request.</h2>
-          <p class="reveal" data-i18n="lab_p1">Doma provozuju vlastní malé datacentrum. Je to místo, kde si můžu vyzkoušet věci, které by v produkci prošly třemi schvalovacími koly: nový routing, segmentaci sítě nebo automatizaci celého domu.</p>
-          <p class="reveal" data-i18n="lab_p2">Home Assistant propojuje fotovoltaiku, Zigbee senzory a spotřebiče, takže dům ví, kdy vyrábí a kdy má smysl spotřebovávat.</p>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <p class="eyebrow reveal" data-i18n="proj_eyebrow">vlastní projekty</p>
+        <h2 class="reveal" data-i18n="proj_title">Co si stavím po večerech.</h2>
+        <p class="lead reveal" data-i18n="proj_lead">Ochutnávka aplikací, které jsem sám navrhl, naprogramoval a provozuju. Od hry v prohlížeči po nový firmware pro starý NAS.</p>
+
+        <div class="gallery">
+          <figure class="shot feat reveal">
+            <a class="frame" href="https://afterfall.cz" target="_blank" rel="noopener" aria-label="Afterfall – afterfall.cz">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>afterfall.cz</span></span>
+              <img src="img/projects/afterfall.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace Afterfall">
+            </a>
+            <figcaption>
+              <h3>Afterfall</h3>
+              <p data-i18n="p_afterfall">Online strategie v prohlížeči po konci světa: přežití v podzemních Silech, politika a válka o Pustinu. Realtime hra se sezónami, česky i anglicky.</p>
+              <span class="shot-stack">React · Fastify · PostgreSQL · WebSocket · Stripe</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <div class="frame">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>investice</span></span>
+              <img src="img/projects/investice.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace Investice">
+            </div>
+            <figcaption>
+              <h3>Investice</h3>
+              <p data-i18n="p_inv">Evidence portfolia akcií a kryptoměn: importy z brokerů a burz, daňový přehled, výběr akcií a ocenění DCF z výkazů SEC a ESEF. Náladu zpráv hodnotí finanční jazykový model FinBERT.</p>
+              <span class="shot-stack">Python · FastAPI · React · SQLite · FinBERT</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <div class="frame">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>IT Admin Toolkit</span></span>
+              <img src="img/projects/itadmin.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace IT Admin Toolkit">
+            </div>
+            <figcaption>
+              <h3>IT Admin Toolkit</h3>
+              <p data-i18n="p_itadmin">Nativní aplikace pro Mac, iPad a iPhone: RDP a SSH klient, přenosy souborů, síťové nástroje a offline asistent s lokálním modelem nad dokumentací.</p>
+              <span class="shot-stack">Swift · SwiftUI · FreeRDP · Metal</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot feat reveal">
+            <div class="frame">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>homesecurity</span></span>
+              <img src="img/projects/homesecurity.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace HomeSecurity">
+            </div>
+            <figcaption>
+              <h3>HomeSecurity</h3>
+              <p data-i18n="p_hs">Správa zranitelností jako ve firmě: inventář serverů a balíčků, párování na CVE, priorita oprav podle zneužívání v praxi (KEV, EPSS) a hlídání služeb vystavených do internetu. Na snímku ukázková data.</p>
+              <span class="shot-stack">Python · SQLite · React · ECharts</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <a class="frame" href="https://github.com/Hama4tux/nas-revival" target="_blank" rel="noopener" aria-label="NAS Revival – GitHub">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>GitHub</span></span>
+              <img src="img/projects/nas-revival.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace NAS Revival">
+            </a>
+            <figcaption>
+              <h3>NAS Revival</h3>
+              <p data-i18n="p_nas">Nový život pro dosloužilý ZyXEL NSA310: Debian 13, vlastní jádro a moderní webová správa místo původního firmwaru.</p>
+              <span class="shot-stack">Go · React · Debian · Linux kernel</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <a class="frame" href="https://mojeauto.hamanovi.cz" target="_blank" rel="noopener" aria-label="MojeAuto – mojeauto.hamanovi.cz">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>mojeauto.hamanovi.cz</span></span>
+              <img src="img/projects/mojeauto.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace MojeAuto">
+            </a>
+            <figcaption>
+              <h3>MojeAuto</h3>
+              <p data-i18n="p_auto">Inzerce ojetých aut postavená na důvěře: historie vozu jako listovatelný dokument a poctivě označená cena.</p>
+              <span class="shot-stack">React · Fastify · PostgreSQL</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <a class="frame" href="https://sessionview.hamanovi.cz" target="_blank" rel="noopener" aria-label="Session View – sessionview.hamanovi.cz">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>sessionview.hamanovi.cz</span></span>
+              <img src="img/projects/sessionview.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace Session View">
+            </a>
+            <figcaption>
+              <h3>Session View</h3>
+              <p data-i18n="p_session">Rozšíření Chrome pro ukládání a obnovu pojmenovaných relací prohlížeče. V Chrome Web Store, v 10 jazycích.</p>
+              <span class="shot-stack">Chrome MV3 · JavaScript</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot reveal">
+            <a class="frame" href="https://novodvorska.hamanovi.cz" target="_blank" rel="noopener" aria-label="SV Novodvorská – novodvorska.hamanovi.cz">
+              <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>novodvorska.hamanovi.cz</span></span>
+              <img src="img/projects/novodvorska.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Ukázka aplikace SV Novodvorská">
+            </a>
+            <figcaption>
+              <h3>SV Novodvorská</h3>
+              <p data-i18n="p_novo">Web a portál společenství vlastníků: aktuality, dokumenty, hlášení poruch a hlasování per rollam.</p>
+              <span class="shot-stack">PHP · MariaDB · Tailwind</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="stack-diagram reveal" aria-label="Schéma home labu">
-          <div class="layer wan"><span class="layer-name">WAN</span><div class="layer-nodes"><span class="node">Internet</span></div></div>
-          <div class="layer edge"><span class="layer-name">Edge</span><div class="layer-nodes"><span class="node">VyOS</span><span class="node">Sophos</span></div></div>
-          <div class="layer comp"><span class="layer-name">Compute</span><div class="layer-nodes"><span class="node">Proxmox VE</span><span class="node">VMs</span><span class="node">LXC</span></div></div>
-          <div class="layer auto"><span class="layer-name" data-i18n="lab_auto">Automatizace</span><div class="layer-nodes"><span class="node">Home Assistant</span></div></div>
-          <div class="layer auto"><span class="layer-name" data-i18n="lab_dev">Zařízení</span><div class="layer-nodes"><span class="node">Zigbee</span><span class="node" data-i18n="lab_pv">Fotovoltaika</span></div></div>
-        </div>
+        <p class="more reveal"><span data-i18n="proj_more">A další:</span> <span class="chip">HR Candidate Management</span><span class="chip">Hama Project</span></p>
       </div>
     </section>
 
@@ -592,12 +674,12 @@
       <div class="wrap">
         <p class="eyebrow reveal" data-i18n="stack_eyebrow">nástroje</p>
         <h2 class="reveal" data-i18n="stack_title">Tech stack</h2>
-        <p class="lead reveal" data-i18n="stack_lead">Technologie, se kterými pracuju v produkci i doma.</p>
+        <p class="lead reveal" data-i18n="stack_lead">Technologie, se kterými pracuju v produkci i ve vlastních projektech.</p>
 
         <div class="stack-grid">
           <div class="stack-group reveal">
             <h3 data-i18n="g1">Síť a bezpečnost</h3>
-            <div class="chips"><span class="chip">Fortinet</span><span class="chip">Ubiquiti</span><span class="chip">VyOS</span><span class="chip">Sophos</span><span class="chip">VLAN / trunking</span><span class="chip">TCP/IP</span><span class="chip">iptables</span><span class="chip">Squid</span><span class="chip">PCI DSS</span></div>
+            <div class="chips"><span class="chip">Fortinet</span><span class="chip">Ubiquiti</span><span class="chip">VLAN / trunking</span><span class="chip">TCP/IP</span><span class="chip">iptables</span><span class="chip">Squid</span><span class="chip">PCI DSS</span></div>
           </div>
           <div class="stack-group reveal">
             <h3 data-i18n="g2">Systémy a cloud</h3>
@@ -645,7 +727,7 @@
           <div>
             <p class="eyebrow" data-i18n="contact_eyebrow">kontakt</p>
             <h2 data-i18n="contact_title">Pojďme se spojit.</h2>
-            <p data-i18n="contact_desc">Infrastruktura, sítě, nebo jen debata o home labu. Nejrychleji mě zastihnete na LinkedInu.</p>
+            <p data-i18n="contact_desc">Infrastruktura, sítě, nebo jen debata o projektech. Nejrychleji mě zastihnete na LinkedInu.</p>
           </div>
           <div class="cta">
             <a href="https://www.linkedin.com/in/martin-haas-489582131/" class="btn btn-primary" target="_blank" rel="noopener">
@@ -679,7 +761,7 @@
     // ─── I18N ───
     // Czech is authored in the HTML; it is captured on load, so only English lives here.
     const en = {
-      nav_focus: 'focus', nav_career: 'career', nav_lab: 'home lab', nav_stack: 'stack', nav_contact: 'contact',
+      nav_focus: 'focus', nav_career: 'career', nav_proj: 'projects', nav_stack: 'stack', nav_contact: 'contact',
       hero_status: 'Brno, CZ · remote / hybrid / on-site',
       hero_desc: 'I design, run and troubleshoot network and server infrastructure across four countries. From switches and firewalls through virtualization to the L2/L3 escalations nobody else can crack.',
       btn_cv: 'View CV',
@@ -705,12 +787,19 @@
       tl2: 'Corporate network and switching, Linux and Windows server administration, and internal application development (PHP, JavaScript, Bash). Eleven years of learning infrastructure from the cabling up to the apps.',
       tl3: 'Network administration and end-user support. My first professional step into IT, while still studying.',
       tl4_date: 'education', tl4_t: 'Computer Network Administration', tl4_org: 'Integrated Secondary School Purkyňova, Brno',
-      lab_eyebrow: 'after hours',
-      lab_title: 'Home lab: where curiosity needs no change request.',
-      lab_p1: 'At home I run my own small data center. It is where I try things that would need three approval rounds in production: new routing, network segmentation, or automating the whole house.',
-      lab_p2: 'Home Assistant ties together photovoltaics, Zigbee sensors and appliances, so the house knows when it is producing and when it makes sense to consume.',
-      lab_auto: 'Automation', lab_dev: 'Devices', lab_pv: 'Photovoltaics',
-      stack_eyebrow: 'tools', stack_title: 'Tech stack', stack_lead: 'Technologies I use in production and at home.',
+      proj_eyebrow: 'side projects',
+      proj_title: 'What I build in the evenings.',
+      proj_lead: 'A taste of the apps I designed, built and run myself. From a browser game to new firmware for an old NAS.',
+      proj_more: 'And more:',
+      p_afterfall: 'An online browser strategy game after the end of the world: survival in underground Silos, politics and war over the Wasteland. A realtime seasonal game in Czech and English.',
+      p_inv: 'A stock and crypto portfolio tracker: imports from brokers and exchanges, a tax summary, stock screening and DCF valuation from SEC and ESEF filings. News sentiment is scored by the FinBERT financial language model.',
+      p_itadmin: 'A native app for Mac, iPad and iPhone: RDP and SSH client, file transfers, network tools and an offline assistant with a local model over documentation.',
+      p_hs: 'Vulnerability management done the enterprise way: an inventory of servers and packages, CVE matching, patch priority based on real-world exploitation (KEV, EPSS) and watching internet-facing services. Sample data shown.',
+      p_nas: 'A new life for a retired ZyXEL NSA310: Debian 13, a custom kernel and a modern web admin instead of the stock firmware.',
+      p_auto: 'A used-car marketplace built on trust: the vehicle history as a browsable document and honestly labelled prices.',
+      p_session: 'A Chrome extension to save and restore named browser sessions. On the Chrome Web Store, in 10 languages.',
+      p_novo: 'A website and portal for a homeowners association: news, documents, fault reports and remote voting.',
+      stack_eyebrow: 'tools', stack_title: 'Tech stack', stack_lead: 'Technologies I use in production and in my own projects.',
       g1: 'Network & security', g2: 'Systems & cloud', g3: 'Code, data & tools',
       beyond_eyebrow: 'beyond the rack',
       beyond_title: 'When I am not configuring something.',
@@ -720,7 +809,7 @@
       b3_t: 'Cars & tech', b3_d: 'Engines, electronics and diagnostics. Troubleshooting works under the hood too.',
       contact_eyebrow: 'contact',
       contact_title: 'Let’s connect.',
-      contact_desc: 'Infrastructure, networks, or just a home lab chat. LinkedIn is the fastest way to reach me.',
+      contact_desc: 'Infrastructure, networks, or just a chat about projects. LinkedIn is the fastest way to reach me.',
       foot: 'HTML + CSS + a bit of JS · no frameworks'
     };
 
